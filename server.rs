@@ -593,7 +593,7 @@ impl Router {
         call: impl for<'a> FnMut(&'a mut TcpStream, &ParsedRequest, &mut SocketAddr) + 'static,
     ) {
         self.routes
-            .push((format!("{:?}", request_type), Box::new(call), tag_required));
+            .push((format!("{:?}", request_type).replace('"' , ""), Box::new(call), tag_required));
     }
 
     pub fn new() -> Self {
